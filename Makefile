@@ -1,7 +1,15 @@
 .DEFAULT_GOAL := help
-.PHONY: help install format lint lint-fix typecheck test check probe probe-dump clean
+.PHONY: help install format lint lint-fix typecheck test check probe probe-dump deploy ha-logs clean
 
 UV ?= uv
+
+# Home Assistant running in k3s, reached over SSH. Override on the command line,
+# e.g. `make deploy HA_SSH=user@host`.
+HA_SSH ?= user@homeassistant.local
+HA_NAMESPACE ?= home-assistant
+HA_DEPLOYMENT ?= home-assistant
+HA_CONTAINER ?= home-assistant
+KUBECTL = kubectl -n $(HA_NAMESPACE)
 
 help: ## Show this help
 	@awk 'BEGIN {FS = ":.*##"} /^[a-zA-Z_-]+:.*##/ {printf "  \033[36m%-12s\033[0m %s\n", $$1, $$2}' $(MAKEFILE_LIST)
@@ -33,6 +41,18 @@ probe: ## Read-only probe of the live API (prompts for credentials)
 
 probe-dump: ## Same as probe, also writes a redacted probe-output.json
 	$(UV) run scripts/probe.py --dump
+
+deploy: check ## Copy the integration into the HA pod and restart it
+	COPYFILE_DISABLE=1 tar -czf - --exclude='__pycache__' -C custom_components yale_connect | \
+		ssh $(HA_SSH) '$(KUBECTL) exec -i deploy/$(HA_DEPLOYMENT) -c $(HA_CONTAINER) -- \
+			sh -c "rm -rf /config/custom_components/yale_connect && tar -xzf - -C /config/custom_components"'
+	@# Delete the pod instead of `rollout restart`: it leaves the Deployment spec
+	@# untouched, so Argo CD sees no drift.
+	ssh $(HA_SSH) '$(KUBECTL) delete $$($(KUBECTL) get pod -o name) --wait=true && \
+		$(KUBECTL) rollout status deploy/$(HA_DEPLOYMENT) --timeout=300s'
+
+ha-logs: ## Show recent yale_connect log lines from Home Assistant
+	ssh $(HA_SSH) '$(KUBECTL) logs deploy/$(HA_DEPLOYMENT) -c $(HA_CONTAINER) --since=1h | grep -i yale_connect || true'
 
 clean: ## Remove caches
 	rm -rf .mypy_cache .ruff_cache .pytest_cache

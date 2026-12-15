@@ -193,7 +193,7 @@ def parse_access_records(items: Any, tz: tzinfo) -> list[AccessRecord]:
                     platform=item.get("platformName") or "",
                 )
             )
-        except (KeyError, TypeError, ValueError):
+        except KeyError, TypeError, ValueError:
             _LOGGER.debug("Skipping unparsable access record: %s", item)
     records.sort(key=lambda r: r.time)
     return records
@@ -214,7 +214,7 @@ def parse_alerts(items: Any) -> list[Alert]:
                     unread=item.get("unread"),
                 )
             )
-        except (KeyError, TypeError, ValueError):
+        except KeyError, TypeError, ValueError:
             _LOGGER.debug("Skipping unparsable notification: %s", item)
     alerts.sort(key=lambda a: a.time)
     return alerts
@@ -223,7 +223,7 @@ def parse_alerts(items: Any) -> list[Alert]:
 def _as_int(value: Any) -> int | None:
     try:
         return int(value)
-    except (TypeError, ValueError):
+    except TypeError, ValueError:
         return None
 
 

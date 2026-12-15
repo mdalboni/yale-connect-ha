@@ -57,6 +57,8 @@ class YaleConnectCoordinator(DataUpdateCoordinator[YaleConnectData]):
         self._seen_alerts: set[int] = set()
         self._last_day: dict[int, date] = {}
         self._first_run = True
+        # Yale device id -> device-registry id, filled for hubs at setup.
+        self.via_device_ids: dict[int, str] = {}
 
     async def _async_update_data(self) -> YaleConnectData:
         try:

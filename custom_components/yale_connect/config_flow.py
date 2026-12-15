@@ -10,14 +10,16 @@ import uuid
 from homeassistant.config_entries import ConfigFlow, ConfigFlowResult
 from homeassistant.const import CONF_EMAIL, CONF_PASSWORD
 from homeassistant.helpers.aiohttp_client import async_get_clientsession
-import voluptuous as vol
+import probatio
 
 from .api import YaleConnectAuthError, YaleConnectClient, YaleConnectError
 from .const import CONF_INSTALLATION_ID, DOMAIN
 
 _LOGGER = logging.getLogger(__name__)
 
-SCHEMA = vol.Schema({vol.Required(CONF_EMAIL): str, vol.Required(CONF_PASSWORD): str})
+SCHEMA = probatio.Schema(
+    {probatio.Required(CONF_EMAIL): str, probatio.Required(CONF_PASSWORD): str}
+)
 
 
 class YaleConnectConfigFlow(ConfigFlow, domain=DOMAIN):
@@ -76,6 +78,6 @@ class YaleConnectConfigFlow(ConfigFlow, domain=DOMAIN):
             errors["base"] = error
         return self.async_show_form(
             step_id="reauth_confirm",
-            data_schema=vol.Schema({vol.Required(CONF_PASSWORD): str}),
+            data_schema=probatio.Schema({probatio.Required(CONF_PASSWORD): str}),
             errors=errors,
         )
