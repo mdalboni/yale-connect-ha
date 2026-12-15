@@ -1,6 +1,6 @@
 [project]
 name = "yale-connect-ha"
-version = "0.1.0"
+version = "0.1.1"
 description = "Read-only Home Assistant integration for the Latin American Yale Connect app"
 readme = "README.md"
 license = "MIT"

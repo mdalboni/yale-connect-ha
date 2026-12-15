@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/mdalboni/yale-connect-ha/compare/v0.1.0...v0.1.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* support Home Assistant 2026.12 and add deploy targets ([#5](https://github.com/mdalboni/yale-connect-ha/issues/5)) ([6a8309d](https://github.com/mdalboni/yale-connect-ha/commit/6a8309debe1324e4174414ce5d0e651270d5d1d5))
+
 ## 0.1.0 (2026-12-15)
 
 
