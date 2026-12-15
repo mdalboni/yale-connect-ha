@@ -103,8 +103,16 @@ New read-only endpoint added to READ_ONLY_ENDPOINTS.
 
 ## Releases
 
-- Bump `version` in `custom_components/yale_connect/manifest.json` following SemVer.
-  New entities or features are a minor bump, fixes a patch bump, breaking changes a major
-  bump (or minor while the version is 0.x).
-- Tag the release as `vX.Y.Z` on `main` and write release notes from the Conventional Commit
-  history. HACS reads releases and tags.
+Releases are automated by [release-please](https://github.com/googleapis/release-please)
+(`.github/workflows/release-please.yml`):
+
+1. Every push to `main` updates an open **release PR**. That PR bumps the version in
+   `manifest.json`, `pyproject.toml`, `uv.lock` and `version.txt`, and updates
+   `CHANGELOG.md` from the Conventional Commit history.
+2. Merging the release PR creates the `vX.Y.Z` tag and the GitHub release, which HACS reads.
+
+- Never edit those versions or `CHANGELOG.md` by hand, and never create release tags manually.
+- PRs are squash-merged, so **the PR title is the commit message**. It must be a valid
+  Conventional Commit.
+- While the version is 0.x, `feat` and breaking changes bump the minor version and `fix`
+  bumps the patch version. The first release PR will be `0.1.0`.
