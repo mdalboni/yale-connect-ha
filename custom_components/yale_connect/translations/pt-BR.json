@@ -1,0 +1,43 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Yale Connect",
+        "description": "Entre com a conta do app Yale Connect. Esta integração é somente leitura.",
+        "data": {
+          "email": "E-mail",
+          "password": "Senha"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Autenticar novamente no Yale Connect",
+        "data": {
+          "password": "Senha"
+        }
+      }
+    },
+    "error": {
+      "invalid_auth": "E-mail ou senha inválidos.",
+      "cannot_connect": "Não foi possível acessar a nuvem do Yale Connect."
+    },
+    "abort": {
+      "already_configured": "Esta conta já está configurada.",
+      "reauth_successful": "Autenticado novamente com sucesso."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "lock": {
+        "name": "Fechadura"
+      }
+    },
+    "sensor": {
+      "last_activity": {
+        "name": "Última atividade"
+      },
+      "last_alert": {
+        "name": "Último alerta"
+      }
+    }
+  }
+}
