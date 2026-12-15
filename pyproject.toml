@@ -1,0 +1,79 @@
+[project]
+name = "yale-connect-ha"
+version = "0.1.0"
+description = "Read-only Home Assistant integration for the Latin American Yale Connect app"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.14.2"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "aiohttp>=3.9",
+    "homeassistant>=2026.12",
+    "mypy>=1.13",
+    "pytest>=8",
+    "pytest-asyncio>=0.23",
+    "ruff>=0.8",
+]
+
+[tool.uv]
+package = false
+
+[tool.ruff]
+target-version = "py314"
+line-length = 100
+extend-exclude = ["probe-output.json"]
+
+[tool.ruff.lint]
+select = [
+    "E", "W",   # pycodestyle
+    "F",        # pyflakes
+    "I",        # isort
+    "B",        # bugbear
+    "UP",       # pyupgrade
+    "SIM",      # simplify
+    "RUF",      # ruff-specific
+    "ASYNC",    # async pitfalls
+    "PL",       # pylint subset
+    "PTH",      # pathlib
+    "DTZ",      # timezone-aware datetimes
+    "S",        # security (bandit)
+]
+ignore = [
+    "PLR2004",  # magic values in comparisons
+    "PLR0913",  # many constructor arguments
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101", "S106", "PLC0415", "E402", "SLF001"]
+"scripts/**" = ["T201"]
+
+[tool.ruff.lint.isort]
+force-sort-within-sections = true
+known-first-party = ["custom_components"]
+combine-as-imports = true
+
+[tool.mypy]
+python_version = "3.14"
+strict = true
+warn_unreachable = true
+explicit_package_bases = true
+mypy_path = "."
+files = ["custom_components", "scripts", "tests"]
+
+[[tool.mypy.overrides]]
+module = ["tests.*"]
+disallow_untyped_defs = false
+disallow_incomplete_defs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+asyncio_mode = "strict"
+asyncio_default_fixture_loop_scope = "function"
+filterwarnings = [
+    # Raised inside Home Assistant itself, not in this project.
+    "ignore:Inheritance class HomeAssistantApplication:DeprecationWarning",
+]
