@@ -70,11 +70,6 @@ write a redacted copy of the account to `probe-output.json`.
 You can also install it with HACS by adding this repository as a custom repository
 (public repositories only).
 
-For a Home Assistant running in k3s and reachable over SSH, `make deploy` runs the checks,
-copies the integration into the pod's `/config/custom_components` and restarts the pod.
-`make ha-logs` shows the integration's log lines. Override `HA_SSH`, `HA_NAMESPACE` or
-`HA_DEPLOYMENT` as needed.
-
 ## Development
 
 Requires [uv](https://docs.astral.sh/uv/). Run `make` to list all targets.
