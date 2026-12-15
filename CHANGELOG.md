@@ -5,21 +5,21 @@
 
 ### Bug Fixes
 
-* support Home Assistant 2026.12 and add deploy targets ([#5](https://github.com/mdalboni/yale-connect-ha/issues/5)) ([6a8309d](https://github.com/mdalboni/yale-connect-ha/commit/6a8309debe1324e4174414ce5d0e651270d5d1d5))
+* support Home Assistant 2026.12 and add deploy targets ([9f9955f](https://github.com/mdalboni/yale-connect-ha/commit/9f9955f7783a1aaabb427e9ac1c17ae34065944d))
 
 ## 0.1.0 (2026-12-15)
 
 
 ### Features
 
-* read-only Yale Connect (LatAm) integration ([48d21eb](https://github.com/mdalboni/yale-connect-ha/commit/48d21ebbc1c96bb19a14d2faa025c00676c7995c))
+* read-only Yale Connect (LatAm) integration ([0f13d7e](https://github.com/mdalboni/yale-connect-ha/commit/0f13d7e36306b55cd766b79d4757157e1db71b28))
 
 
 ### Bug Fixes
 
-* **ci:** start release-please at 0.1.0 ([#4](https://github.com/mdalboni/yale-connect-ha/issues/4)) ([d06a990](https://github.com/mdalboni/yale-connect-ha/commit/d06a99030e8508291cc28258042215fffbd3a04a))
+* **ci:** start release-please at 0.1.0 ([2ce3431](https://github.com/mdalboni/yale-connect-ha/commit/2ce343104c6b48e9f4258ee0ba48d6af367db3f7))
 
 
 ### Documentation
 
-* add MIT license and unofficial-project disclaimer ([#1](https://github.com/mdalboni/yale-connect-ha/issues/1)) ([9ce2e8b](https://github.com/mdalboni/yale-connect-ha/commit/9ce2e8b5a9fa00ed94718aa6ed934324b9a0fdf1))
+* add MIT license and unofficial-project disclaimer ([759cfbb](https://github.com/mdalboni/yale-connect-ha/commit/759cfbbc98e47fd8d45a30125ca4a3115e7e5f73))
