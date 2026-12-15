@@ -3,6 +3,8 @@ name = "yale-connect-ha"
 version = "0.1.0"
 description = "Read-only Home Assistant integration for the Latin American Yale Connect app"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.13"
 dependencies = []
 

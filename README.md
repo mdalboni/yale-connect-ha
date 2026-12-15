@@ -9,6 +9,14 @@ It never sends commands to the lock. The client allowlists four read-only endpoi
 `Notification/EnumNotifications`) and refuses to send an account payload that carries
 pending changes.
 
+> [!WARNING]
+> **Unofficial project.** This integration is not affiliated with, endorsed by or
+> supported by ASSA ABLOY or Yale. "Yale" and "Yale Connect" are trademarks of their
+> respective owners. It relies on an undocumented cloud API that may change or stop
+> working at any time, and your use of that API remains subject to the Yale Connect
+> terms of service. Do not rely on it as your only security or alarm system.
+> Use at your own risk.
+
 ## Entities
 
 | Entity | Description |
@@ -78,3 +86,7 @@ make check      # lint + typecheck + test
 
 - [docs/API.md](docs/API.md): reverse-engineered API reference
 - [docs/ROADMAP.md](docs/ROADMAP.md): roadmap, including write support (lock/unlock)
+
+## License
+
+[MIT](LICENSE)
